@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR — Photography Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#home" class="logo">NOIR<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#services">Services</a>
+            <a href="#contact" class="nav-contact">Let's Talk</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">VISUAL STORYTELLING · EST. 2026</p>
+            <h1>Capturing<br>Timeless <em>Moments.</em></h1>
+            <p class="hero-text">
+                We don't just take photographs.
+                We capture emotions, stories and memories.
+            </p>
+            <a href="#gallery" class="primary-btn">Explore Our Work ↗</a>
+        </div>
+        <div class="hero-bottom">
+            <span>BASED IN INDIA</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900" alt="Professional camera">
+        </div>
+
+        <div class="about-content">
+            <p class="eyebrow">01 — WHO WE ARE</p>
+            <h2>Photography is<br>an <em>art of feeling.</em></h2>
+            <p>
+                NOIR is a creative photography studio dedicated
+                to capturing beautiful moments through a unique
+                artistic perspective.
+            </p>
+            <p>
+                From portraits to landscapes, every frame tells
+                a story worth remembering.
+            </p>
+            <a href="#contact" class="text-link">Work with us ↗</a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery section" id="gallery">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">02 — SELECTED WORK</p>
+                <h2>Our <em>Gallery.</em></h2>
+            </div>
+            <p>A collection of moments frozen in time.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900" alt="Fashion portrait">
+                <div class="image-caption">Fashion / 01</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900" alt="Mountain landscape">
+                <div class="image-caption">Landscape / 02</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Wedding photography">
+                <div class="image-caption">Wedding / 03</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Travel photography">
+                <div class="image-caption">Travel / 04</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900" alt="Portrait photography">
+                <div class="image-caption">Portrait / 05</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900" alt="Nature photography">
+                <div class="image-caption">Nature / 06</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button id="closeLightbox" aria-label="Close image">×</button>
+        <img id="lightboxImage" src="" alt="Expanded gallery image">
+    </div>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+        <p class="eyebrow">03 — WHAT WE DO</p>
+        <h2>Our <em>Services.</em></h2>
+
+        <div class="service-list">
+            <div class="service-item">
+                <span>01</span>
+                <h3>Wedding Photography</h3>
+                <span>↗</span>
+            </div>
+            <div class="service-item">
+                <span>02</span>
+                <h3>Portrait Photography</h3>
+                <span>↗</span>
+            </div>
+            <div class="service-item">
+                <span>03</span>
+                <h3>Fashion Photography</h3>
+                <span>↗</span>
+            </div>
+            <div class="service-item">
+                <span>04</span>
+                <h3>Travel Photography</h3>
+                <span>↗</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <p class="eyebrow">04 — GET IN TOUCH</p>
+        <h2>Let's create<br>something <em>beautiful.</em></h2>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+            <button type="submit" class="primary-btn">Send Message ↗</button>
+        </form>
+        <p id="formMessage" aria-live="polite"></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="#home" class="logo">NOIR<span>.</span></a>
+        <p>© <span id="year"></span> NOIR Photography Studio. All rights reserved.</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

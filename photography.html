@@ -1,0 +1,1402 @@
+!<DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography by Arpit — Where Light Meets Stillness</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0b0b0e',
+                        charcoal: '#141419',
+                        charcoalLight: '#1c1c24',
+                        alabaster: '#f4f1ea',
+                        muted: '#9e9a90',
+                        gold: '#d4a373',
+                        goldLight: '#e6be94',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Editorial Styles & Animations -->
+    <style>
+        body {
+            background-color: #0b0b0e;
+            color: #f4f1ea;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grain overlay for luxury editorial feel */
+        .editorial-grain {
+            background-image: radial-gradient(rgba(212, 163, 115, 0.04) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+
+        /* Glassmorphism Nav */
+        .glass-nav {
+            background: rgba(11, 11, 14, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+        }
+
+        /* Page Transition Animation */
+        .page-section {
+            display: none;
+            animation: pageFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gallery Image Hover Zoom */
+        .gallery-card img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0b0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272730;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a373;
+        }
+
+        /* Active Nav Underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: #d4a373;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active-nav::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="editorial-grain antialiased selection:bg-gold/30 selection:text-alabaster">
+
+    <!-- ==================== FIXED LUXURY NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('page1')" class="flex items-center space-x-3 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center bg-charcoal group-hover:border-gold transition-colors">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl tracking-wide text-alabaster block leading-none">Photography by Arpit</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold/80 font-medium">Visual Storytelling</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigateTo('page1')" data-nav="page1" class="nav-link active-nav text-sm tracking-wider uppercase text-alabaster hover:text-gold transition-colors py-1">
+                        <span class="text-gold/70 mr-1 font-serif italic">01.</span> The Soul
+                    </button>
+                    <button onclick="navigateTo('page2')" data-nav="page2" class="nav-link text-sm tracking-wider uppercase text-muted hover:text-gold transition-colors py-1">
+                        <span class="text-gold/70 mr-1 font-serif italic">02.</span> The Craft
+                    </button>
+                    <button onclick="navigateTo('page3')" data-nav="page3" class="nav-link text-sm tracking-wider uppercase text-muted hover:text-gold transition-colors py-1">
+                        <span class="text-gold/70 mr-1 font-serif italic">03.</span> Gallery & Booking
+                    </button>
+                    <button onclick="navigateToBooking()" class="ml-2 px-5 py-2.5 rounded-full bg-gold text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-goldLight transition-all shadow-lg shadow-gold/10">
+                        Book a Shoot
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-alabaster hover:text-gold hover:bg-charcoal transition-colors focus:outline-none" aria-label="Toggle Menu">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-charcoal/95 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <button onclick="navigateTo('page1'); toggleMobileMenu();" data-mobile-nav="page1" class="block w-full text-left px-4 py-3 rounded-xl text-sm uppercase tracking-wider text-gold bg-white/5 font-medium">
+                01. The Soul of Photography
+            </button>
+            <button onclick="navigateTo('page2'); toggleMobileMenu();" data-mobile-nav="page2" class="block w-full text-left px-4 py-3 rounded-xl text-sm uppercase tracking-wider text-alabaster hover:bg-white/5">
+                02. The Craft & Essentials
+            </button>
+            <button onclick="navigateTo('page3'); toggleMobileMenu();" data-mobile-nav="page3" class="block w-full text-left px-4 py-3 rounded-xl text-sm uppercase tracking-wider text-alabaster hover:bg-white/5">
+                03. Gallery, Cameras & Booking
+            </button>
+            <div class="pt-2">
+                <button onclick="navigateToBooking(); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-gold text-obsidian text-xs font-bold uppercase tracking-widest">
+                    Book Arpit Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="pt-20 min-h-screen">
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 1: THE SOUL OF PHOTOGRAPHY (INTRODUCTION)                        -->
+        <!-- ===================================================================== -->
+        <section id="page1" class="page-section active">
+            
+            <!-- Full-Bleed Atmospheric Hero Banner -->
+            <div class="relative min-h-[88vh] flex items-center justify-center overflow-hidden">
+                <!-- Background Image with Dark Editorial Gradient -->
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85" 
+                     alt="Misty Mountain Peaks at Golden Hour" 
+                     onerror="this.src='https://placehold.co/1920x1080/141419/d4a373?text=Photography+by+Arpit'"
+                     class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-45">
+                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/50 to-obsidian"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-transparent to-obsidian/80"></div>
+
+                <!-- Hero Content -->
+                <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-gold/30 bg-obsidian/60 backdrop-blur-md mb-8">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                        <span class="text-xs uppercase tracking-[0.28em] text-gold font-medium">Photography by Arpit · Edition 01</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-alabaster leading-[1.08] mb-6">
+                        Where Light Meets <span class="italic text-gold">Stillness</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg lg:text-xl text-alabaster/80 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                        A quiet journey into the art of seeing—how a single click of the shutter transforms fleeting breath, golden sunrises, and raw human emotion into eternal visual poetry.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#soul-prose" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-[0.2em] hover:bg-goldLight transition-all shadow-xl shadow-gold/15">
+                            Explore the Philosophy
+                        </a>
+                        <button onclick="navigateTo('page3')" class="w-full sm:w-auto px-8 py-4 rounded-full border border-alabaster/25 bg-obsidian/40 backdrop-blur-sm text-alabaster text-xs font-semibold uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-all">
+                            View Curated Gallery
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subtle Scroll Indicator -->
+                <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-muted/70">
+                    <span class="text-[10px] uppercase tracking-[0.3em] mb-2">Scroll</span>
+                    <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+                </div>
+            </div>
+
+            <!-- Deeply Written Editorial Prose Sections -->
+            <div id="soul-prose" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-24">
+                
+                <!-- Prose 1: What is Photography? -->
+                <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-4 lg:sticky lg:top-28">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-2">Chapter I</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-alabaster leading-tight">What is Photography?</h2>
+                        <div class="w-14 h-px bg-gold/60 mt-5"></div>
+                    </div>
+                    <div class="lg:col-span-8 space-y-6 text-alabaster/80 text-base sm:text-lg leading-relaxed font-light">
+                        <p>
+                            At its core, photography is the sacred art of <span class="text-alabaster font-normal">painting with light</span>. The word itself is born from Greek roots—<em>photos</em> (light) and <em>graphé</em> (drawing). Yet, it is far more than lenses, glass, and digital sensors. Photography is the rare ability to pause the relentless river of time and hold a single, irreplaceable second in the palm of your hand.
+                        </p>
+                        <p>
+                            Every day, the world offers millions of quiet miracles: the way morning mist curls around a pine forest, the amber glow reflecting off rainwater on a silent street, or the unspoken pride in a loved one’s eyes. Most people rush past these moments. A photographer slows down, notices the unnoticed, and turns ordinary light into timeless visual poetry.
+                        </p>
+                    </div>
+                </article>
+
+                <hr class="border-white/10">
+
+                <!-- Prose 2: Peace & Satisfaction for the Mind -->
+                <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-4 lg:sticky lg:top-28">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-2">Chapter II</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-alabaster leading-tight">Peace & Satisfaction for the Mind</h2>
+                        <div class="w-14 h-px bg-gold/60 mt-5"></div>
+                    </div>
+                    <div class="lg:col-span-8 space-y-6 text-alabaster/80 text-base sm:text-lg leading-relaxed font-light">
+                        <p>
+                            In a noisy, hurried world filled with endless notifications and anxious thoughts, raising a camera to your eye is an act of <span class="text-alabaster font-normal">pure meditation</span>. The moment you look through the viewfinder, the clutter of yesterday and the worries of tomorrow dissolve. All that exists is the frame in front of you—the direction of the wind, the softness of a shadow, the rhythm of your own breath.
+                        </p>
+                        <p>
+                            This deep presence brings a quiet, unshakable satisfaction to the mind. You are no longer a passive observer of life; you are intimately connected to it. Waiting patiently for a bird to take flight or for the sun to kiss a mountain ridge teaches stillness, gratitude, and calm—leaving your soul lighter and your heart profoundly fulfilled.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Poetic Quote Highlight -->
+                <blockquote class="relative p-8 sm:p-14 rounded-3xl bg-charcoal border border-gold/20 overflow-hidden text-center">
+                    <div class="absolute top-0 left-0 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 right-0 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
+                    <svg class="w-10 h-10 text-gold/40 mx-auto mb-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                    </svg>
+                    <p class="font-serif italic text-2xl sm:text-4xl text-alabaster leading-snug max-w-3xl mx-auto mb-6">
+                        “A camera does not merely capture what stands before the lens; it preserves the quiet heartbeat of the person standing behind it.”
+                    </p>
+                    <footer class="text-xs uppercase tracking-[0.25em] text-gold font-medium">
+                        — Arpit · Photography by Arpit
+                    </footer>
+                </blockquote>
+
+                <!-- Prose 3: Why Photography is Lovable & The Feeling Behind Every Frame -->
+                <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-4 lg:sticky lg:top-28">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold block mb-2">Chapter III</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-alabaster leading-tight">Why It Is Lovable & The Feeling Behind Every Frame</h2>
+                        <div class="w-14 h-px bg-gold/60 mt-5"></div>
+                    </div>
+                    <div class="lg:col-span-8 space-y-6 text-alabaster/80 text-base sm:text-lg leading-relaxed font-light">
+                        <p>
+                            What makes photography so endlessly lovable is its <span class="text-alabaster font-normal">emotional warmth</span>. It is a universal language that needs no translation. Whether it is the unguarded laughter of a child, the dignified gaze of a wild tiger in golden grass, or the silent majesty of a Himalayan dawn, a great photograph makes you <em>feel</em> before you even think.
+                        </p>
+                        <p>
+                            There is an indescribable thrill when patience is rewarded—that split second when light, emotion, and composition align in harmony. Years later, when you look back at that frame, you don’t just see pixels; you smell the mountain air, hear the laughter, and relive the exact warmth of that day. Photography lets us love the world twice: once when we live it, and forever when we remember it.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 3 Elegant Thematic Pillar Cards -->
+                <div class="pt-6">
+                    <div class="text-center mb-12">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">The Three Pillars</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl text-alabaster mt-2">The Essence of Every Frame</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Pillar 1: Mindfulness -->
+                        <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl text-alabaster mb-3">Mindfulness</h4>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Slowing down to breathe with the landscape. Photography anchors the wandering mind into the quiet beauty of the present second.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 2: Emotion -->
+                        <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl text-alabaster mb-3">Emotion</h4>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Honoring raw honesty—whether it is wild untamed grace, tender human warmth, or the quiet awe of standing beneath towering peaks.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 3: Eternity -->
+                        <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold mb-6 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-serif text-2xl text-alabaster mb-3">Eternity</h4>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Giving fleeting moments a permanent home. Long after the light fades, a single photograph keeps the memory alive forever.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Page Navigation -->
+                <div class="pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-xs uppercase tracking-[0.2em] text-muted">
+                        Page 01 of 03 · The Soul of Photography
+                    </div>
+                    <button onclick="navigateTo('page2')" class="group inline-flex items-center space-x-3 px-7 py-3.5 rounded-full bg-charcoal border border-gold/40 text-alabaster hover:bg-gold hover:text-obsidian transition-all text-xs font-semibold uppercase tracking-[0.2em]">
+                        <span>Next: The Craft & Essentials</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 2: THE CRAFT & ESSENTIALS OF PHOTOGRAPHY                         -->
+        <!-- ===================================================================== -->
+        <section id="page2" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                
+                <!-- Editorial Header -->
+                <div class="max-w-3xl mx-auto text-center mb-20">
+                    <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">Page 02 · Mastery</span>
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-alabaster mt-3 mb-6 leading-tight">
+                        The Craft & <span class="italic text-gold">Essentials</span>
+                    </h1>
+                    <p class="text-muted text-base sm:text-lg font-light leading-relaxed">
+                        Great photography is never an accident. It is the graceful marriage of technical discipline and artistic intuition—where camera angle, surrounding light, composition, and decisive timing unite.
+                    </p>
+                </div>
+
+                <!-- 6 Core Essentials Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+                    
+                    <!-- 1. Camera Angle & Perspective -->
+                    <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-serif italic text-3xl text-gold/60">01</span>
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-gold border border-gold/20">Perspective</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">Camera Angle</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Where you place your lens dictates how the viewer feels about your subject. Moving just a few feet up or down can transform an ordinary snapshot into cinema.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-alabaster/85 border-t border-white/10 pt-5">
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Low Angle:</strong> Creates power, grandeur, and towering scale for mountains & monuments.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Eye-Level:</strong> Builds intimate, soulful connection with portraits and wildlife.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>High / Top-Down:</strong> Reveals geometric patterns, winding roads, and storytelling context.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- 2. Surrounding Light -->
+                    <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-serif italic text-3xl text-gold/60">02</span>
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-gold border border-gold/20">Atmosphere</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">Surrounding Light</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Light is the emotional soul of your image. Learning to read the quality, direction, and color temperature of natural light separates amateurs from artists.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-alabaster/85 border-t border-white/10 pt-5">
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Golden Hour:</strong> Warm, soft, directional sunlight just after sunrise or before sunset.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Blue Hour:</strong> Cool, serene twilight tones ideal for moody mountains & city lights.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Side & Backlight:</strong> Adds sculptural depth, glowing rim-light, and dramatic silhouettes.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. The View & Composition -->
+                    <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-serif italic text-3xl text-gold/60">03</span>
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-gold border border-gold/20">Framing</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">The View & Composition</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Composition is how you arrange visual elements to guide the viewer’s eye effortlessly through your story, creating balance, depth, and intrigue.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-alabaster/85 border-t border-white/10 pt-5">
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Rule of Thirds:</strong> Place key subjects off-center for natural, dynamic visual harmony.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Leading Lines & Framing:</strong> Use rivers, arches, or branches to pull the eye inward.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Layered Depth:</strong> Combine foreground, midground, and background with breathing negative space.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- 4. The Timing -->
+                    <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-serif italic text-3xl text-gold/60">04</span>
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-gold border border-gold/20">Precision</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">The Timing</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Henri Cartier-Bresson called it “The Decisive Moment”—the split second when motion, expression, and light peak in perfect harmony.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-alabaster/85 border-t border-white/10 pt-5">
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Fast Shutter (1/1000s+):</strong> Freezes mid-air eagle wings, splashing water, and wildlife leaps.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Long Exposure:</strong> Turns waterfalls into silk and drifting clouds into dreamy brushstrokes.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Anticipation:</strong> Watch behavior and wait calmly for the peak of genuine emotion.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. Exposure & Focus -->
+                    <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-serif italic text-3xl text-gold/60">05</span>
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-gold border border-gold/20">Technical</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">Exposure & Focus</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Mastering the Exposure Triangle gives you complete creative control over brightness, motion blur, and dreamy background separation.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-alabaster/85 border-t border-white/10 pt-5">
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Aperture (f-stop):</strong> Wide (f/1.8) for creamy bokeh; narrow (f/11) for crisp landscapes.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>ISO Balance:</strong> Keep ISO as low as possible (100–400) for clean, noise-free textures.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Tack-Sharp Eye Focus:</strong> In portraits and wildlife, if the eyes are sharp, the soul shines.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- 6. Storytelling & Patience -->
+                    <div class="p-8 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-serif italic text-3xl text-gold/60">06</span>
+                                <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-gold border border-gold/20">Soul</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl text-alabaster mb-4">Storytelling & Patience</h3>
+                            <p class="text-sm text-muted leading-relaxed mb-5">
+                                Technical perfection without feeling is hollow. The finest photographs are earned through patience, empathy, and respect for nature.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-alabaster/85 border-t border-white/10 pt-5">
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Wait for Nature:</strong> Arrive early, stay late, and let the atmosphere unfold naturally.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Mood Over Pixels:</strong> Prioritize atmosphere, contrast, and emotion over sterile sharpness.</span></li>
+                            <li class="flex items-start"><span class="text-gold mr-2">✦</span> <span><strong>Leave Only Footprints:</strong> Ethical wildlife and travel photography protects what we love.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive "Scene & Light Guide" Widget -->
+                <div class="rounded-3xl bg-charcoal border border-gold/25 p-6 sm:p-10 lg:p-12 shadow-2xl mb-20">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Interactive Field Assistant</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl text-alabaster mt-2">Scene & Light Guide</h2>
+                            <p class="text-sm text-muted mt-2 max-w-xl">
+                                Select a real-world photography scenario below to reveal Arpit’s recommended camera angle, lighting strategy, composition rule, and starting manual settings.
+                            </p>
+                        </div>
+                        <!-- Scenario Buttons -->
+                        <div class="flex flex-wrap gap-2" id="scenarioTabs">
+                            <button onclick="selectScenario('golden')" data-scenario="golden" class="scenario-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-obsidian transition-all">
+                                Golden Hour Landscape
+                            </button>
+                            <button onclick="selectScenario('wildlife')" data-scenario="wildlife" class="scenario-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Wildlife Action
+                            </button>
+                            <button onclick="selectScenario('wonder')" data-scenario="wonder" class="scenario-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Low-Angle Wonder
+                            </button>
+                            <button onclick="selectScenario('blue')" data-scenario="blue" class="scenario-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Blue Hour Mood
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Scenario Output -->
+                    <div id="scenarioDisplay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Left: Details -->
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/5">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold block mb-1.5">Camera Angle</span>
+                                    <p id="sc-angle" class="text-sm text-alabaster font-medium leading-relaxed"></p>
+                                </div>
+                                <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/5">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold block mb-1.5">Lighting Tip</span>
+                                    <p id="sc-light" class="text-sm text-alabaster font-medium leading-relaxed"></p>
+                                </div>
+                                <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/5 sm:col-span-2">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-gold block mb-1.5">Composition Rule</span>
+                                    <p id="sc-comp" class="text-sm text-alabaster font-medium leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Simulated Camera LCD Settings -->
+                        <div class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-obsidian border border-gold/30 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                                <span class="text-xs uppercase tracking-[0.2em] text-muted">Recommended Settings</span>
+                                <span id="sc-mode" class="text-[10px] font-mono px-2.5 py-1 rounded bg-gold/15 text-gold border border-gold/30">MANUAL (M)</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-center mb-6">
+                                <div class="p-3 rounded-xl bg-charcoal border border-white/5">
+                                    <span class="text-[10px] uppercase tracking-widest text-muted block mb-1">Aperture</span>
+                                    <span id="sc-aperture" class="font-mono text-lg sm:text-xl text-gold font-semibold"></span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-charcoal border border-white/5">
+                                    <span class="text-[10px] uppercase tracking-widest text-muted block mb-1">Shutter</span>
+                                    <span id="sc-shutter" class="font-mono text-lg sm:text-xl text-gold font-semibold"></span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-charcoal border border-white/5">
+                                    <span class="text-[10px] uppercase tracking-widest text-muted block mb-1">ISO</span>
+                                    <span id="sc-iso" class="font-mono text-lg sm:text-xl text-gold font-semibold"></span>
+                                </div>
+                            </div>
+                            <p id="sc-note" class="text-xs text-muted italic text-center"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Page Navigation -->
+                <div class="pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button onclick="navigateTo('page1')" class="group inline-flex items-center space-x-3 px-6 py-3.5 rounded-full bg-charcoal border border-white/15 text-alabaster hover:border-gold hover:text-gold transition-all text-xs font-semibold uppercase tracking-[0.2em]">
+                        <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+                        </svg>
+                        <span>Prev: The Soul</span>
+                    </button>
+
+                    <div class="text-xs uppercase tracking-[0.2em] text-muted">
+                        Page 02 of 03 · The Craft
+                    </div>
+
+                    <button onclick="navigateTo('page3')" class="group inline-flex items-center space-x-3 px-7 py-3.5 rounded-full bg-gold text-obsidian hover:bg-goldLight transition-all text-xs font-bold uppercase tracking-[0.2em]">
+                        <span>Next: Gallery & Booking</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 3: GALLERY, CAMERA GUIDE & BOOKING ("PHOTOGRAPHY BY ARPIT")      -->
+        <!-- ===================================================================== -->
+        <section id="page3" class="page-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+
+                <!-- ==================== SECTION 1: CURATED GALLERY ==================== -->
+                <div class="mb-28">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">Page 03 · Portfolio</span>
+                            <h1 class="font-serif text-5xl sm:text-6xl text-alabaster mt-2 leading-tight">
+                                Photography by <span class="italic text-gold">Arpit</span>
+                            </h1>
+                            <p class="text-muted text-sm sm:text-base mt-3 max-w-xl font-light">
+                                A curated collection of untamed wildlife, towering mountain sanctuaries, and timeless wonders of our world. Click any frame to inspect in full-screen lightbox.
+                            </p>
+                        </div>
+
+                        <!-- Gallery Filter Tabs -->
+                        <div class="flex flex-wrap gap-2" id="galleryFilters">
+                            <button onclick="filterGallery('all')" data-filter="all" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-obsidian transition-all">
+                                All Frames
+                            </button>
+                            <button onclick="filterGallery('wildlife')" data-filter="wildlife" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Animals & Wildlife
+                            </button>
+                            <button onclick="filterGallery('mountains')" data-filter="mountains" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Epic Mountains
+                            </button>
+                            <button onclick="filterGallery('wonders')" data-filter="wonders" class="gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                World Wonders
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Grid (Populated via JS for clean Lightbox indexing) -->
+                    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Cards injected by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 2: 2026 CAMERA GUIDE (INR) ==================== -->
+                <div class="mb-28 pt-16 border-t border-white/10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">Gear Recommendations · 2026</span>
+                            <h2 class="font-serif text-4xl sm:text-5xl text-alabaster mt-2">Recommended Cameras</h2>
+                            <p class="text-muted text-sm sm:text-base mt-3 max-w-xl font-light">
+                                Whether you are picking up your very first mirrorless camera or stepping into professional wildlife and landscape expeditions, here are Arpit’s top picks with current India (INR) pricing.
+                            </p>
+                        </div>
+
+                        <!-- Skill Level Filter -->
+                        <div class="flex flex-wrap gap-2" id="cameraFilters">
+                            <button onclick="filterCameras('all')" data-cam-filter="all" class="cam-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-obsidian transition-all">
+                                All Levels
+                            </button>
+                            <button onclick="filterCameras('Beginner')" data-cam-filter="Beginner" class="cam-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Beginner
+                            </button>
+                            <button onclick="filterCameras('Enthusiast')" data-cam-filter="Enthusiast" class="cam-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Enthusiast
+                            </button>
+                            <button onclick="filterCameras('Pro')" data-cam-filter="Pro" class="cam-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all">
+                                Pro
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Cards Grid -->
+                    <div id="cameraGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Camera cards injected by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- ==================== SECTION 3: BOOKING & CONTACT ==================== -->
+                <div id="booking-section" class="pt-16 border-t border-white/10">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">Work With Me</span>
+                        <h2 class="font-serif text-4xl sm:text-6xl text-alabaster mt-2 mb-4">Book Arpit as Your Photographer</h2>
+                        <p class="text-muted text-sm sm:text-base font-light">
+                            Let’s create timeless, soulful imagery together. From intimate editorial portraits to destination wildlife journeys and grand celebrations.
+                        </p>
+                    </div>
+
+                    <!-- 3-Step Booking Process -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                        <div class="p-7 rounded-2xl bg-charcoal border border-white/10">
+                            <span class="font-serif italic text-3xl text-gold block mb-3">01.</span>
+                            <h3 class="font-serif text-2xl text-alabaster mb-2">Share Your Vision</h3>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                                Fill out the inquiry form below with your preferred date, location, and the story or mood you want to capture.
+                            </p>
+                        </div>
+                        <div class="p-7 rounded-2xl bg-charcoal border border-white/10">
+                            <span class="font-serif italic text-3xl text-gold block mb-3">02.</span>
+                            <h3 class="font-serif text-2xl text-alabaster mb-2">Plan Date & Light</h3>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                                Within 24 hours, we’ll connect to scout locations, pick the ideal golden-hour window, and finalize your custom package.
+                            </p>
+                        </div>
+                        <div class="p-7 rounded-2xl bg-charcoal border border-white/10">
+                            <span class="font-serif italic text-3xl text-gold block mb-3">03.</span>
+                            <h3 class="font-serif text-2xl text-alabaster mb-2">Shoot & Delivery</h3>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                                Relax and enjoy a guided, stress-free shoot. Receive your hand-retouched, high-resolution editorial gallery online.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Details + Interactive Booking Form -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Left Panel: Contact Info & Shoot Categories -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <!-- Contact Card -->
+                            <div class="p-8 rounded-3xl bg-charcoal border border-gold/25">
+                                <h3 class="font-serif text-3xl text-alabaster mb-6">Direct Contact</h3>
+                                <div class="space-y-5 text-sm">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-widest text-muted block">Email</span>
+                                            <a href="mailto:arpit.photography@gmail.com" class="text-alabaster hover:text-gold transition-colors font-medium">arpit.photography@gmail.com</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-widest text-muted block">Phone / WhatsApp</span>
+                                            <span class="text-alabaster font-medium">+91 98765 43210</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-widest text-muted block">Instagram</span>
+                                            <span class="text-gold font-medium">@photographybyarpit</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center text-gold shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-widest text-muted block">Base Location</span>
+                                            <span class="text-alabaster font-medium">India — Available for Travel Worldwide</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Shoot Categories Offered -->
+                            <div class="p-8 rounded-3xl bg-charcoal border border-white/10">
+                                <h4 class="font-serif text-2xl text-alabaster mb-4">Shoot Categories Offered</h4>
+                                <ul class="space-y-3 text-sm text-muted">
+                                    <li class="flex items-center justify-between pb-3 border-b border-white/5">
+                                        <span class="text-alabaster">Portraits & Editorial</span>
+                                        <span class="text-xs text-gold">Studio / Outdoor</span>
+                                    </li>
+                                    <li class="flex items-center justify-between pb-3 border-b border-white/5">
+                                        <span class="text-alabaster">Wildlife & Travel Expeditions</span>
+                                        <span class="text-xs text-gold">Custom Guided</span>
+                                    </li>
+                                    <li class="flex items-center justify-between">
+                                        <span class="text-alabaster">Events & Celebrations</span>
+                                        <span class="text-xs text-gold">Full Coverage</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Interactive Booking Form -->
+                        <div class="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-charcoal border border-white/10">
+                            <h3 class="font-serif text-3xl text-alabaster mb-2">Send a Booking Inquiry</h3>
+                            <p class="text-xs text-muted mb-8">All fields marked with * are required. No payment is needed to inquire.</p>
+
+                            <!-- Validation Error Banner -->
+                            <div id="formError" class="hidden mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs"></div>
+
+                            <!-- Booking Form -->
+                            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-5" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="fullName" class="block text-xs uppercase tracking-wider text-muted mb-2">Full Name *</label>
+                                        <input type="text" id="fullName" required placeholder="e.g., Aarav Sharma"
+                                               class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-xs uppercase tracking-wider text-muted mb-2">Email Address *</label>
+                                        <input type="email" id="email" required placeholder="you@example.com"
+                                               class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="phone" class="block text-xs uppercase tracking-wider text-muted mb-2">Phone / WhatsApp *</label>
+                                        <input type="tel" id="phone" required placeholder="+91 98765 43210"
+                                               class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="shootType" class="block text-xs uppercase tracking-wider text-muted mb-2">Shoot Type *</label>
+                                        <select id="shootType" required
+                                                class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors">
+                                            <option value="">Select a category...</option>
+                                            <option value="Portraits & Editorial">Portraits & Editorial</option>
+                                            <option value="Wildlife & Travel Expedition">Wildlife & Travel Expedition</option>
+                                            <option value="Events & Celebrations">Events & Celebrations</option>
+                                            <option value="Commercial / Brand Story">Commercial / Brand Story</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="shootDate" class="block text-xs uppercase tracking-wider text-muted mb-2">Preferred Date *</label>
+                                        <input type="date" id="shootDate" required
+                                               class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="location" class="block text-xs uppercase tracking-wider text-muted mb-2">Location / City *</label>
+                                        <input type="text" id="location" required placeholder="e.g., Manali, Delhi, Jaipur"
+                                               class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="vision" class="block text-xs uppercase tracking-wider text-muted mb-2">Your Vision & Notes</label>
+                                    <textarea id="vision" rows="4" placeholder="Tell Arpit about the mood, lighting, or special moments you want captured..."
+                                              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-alabaster text-sm focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase tracking-[0.2em] hover:bg-goldLight transition-all shadow-lg shadow-gold/15">
+                                    Request Booking with Arpit
+                                </button>
+                            </form>
+
+                            <!-- Confirmation Summary Panel (Hidden until valid submission) -->
+                            <div id="bookingConfirmation" class="hidden p-6 sm:p-8 rounded-2xl bg-obsidian border border-gold/40 space-y-5">
+                                <div class="flex items-center space-x-3 text-gold">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <h4 class="font-serif text-2xl sm:text-3xl text-alabaster">Inquiry Received!</h4>
+                                </div>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Thank you for reaching out to <span class="text-gold">Photography by Arpit</span>. Your booking request has been logged—Arpit will contact you within 24 hours to finalize the light and schedule.
+                                </p>
+                                <div id="confirmationDetails" class="p-4 rounded-xl bg-charcoal border border-white/5 text-xs space-y-2 text-alabaster/90"></div>
+                                <button onclick="resetBookingForm()" class="px-6 py-2.5 rounded-full border border-gold/40 text-gold text-xs uppercase tracking-widest hover:bg-gold hover:text-obsidian transition-all">
+                                    Send Another Inquiry
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Page Navigation -->
+                <div class="pt-16 mt-16 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button onclick="navigateTo('page2')" class="group inline-flex items-center space-x-3 px-6 py-3.5 rounded-full bg-charcoal border border-white/15 text-alabaster hover:border-gold hover:text-gold transition-all text-xs font-semibold uppercase tracking-[0.2em]">
+                        <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+                        </svg>
+                        <span>Prev: The Craft</span>
+                    </button>
+
+                    <div class="text-xs uppercase tracking-[0.2em] text-muted">
+                        Page 03 of 03 · Gallery & Booking
+                    </div>
+
+                    <button onclick="navigateTo('page1')" class="group inline-flex items-center space-x-3 px-6 py-3.5 rounded-full bg-charcoal border border-gold/40 text-gold hover:bg-gold hover:text-obsidian transition-all text-xs font-semibold uppercase tracking-[0.2em]">
+                        <span>Back to Beginning</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-white/10 bg-charcoal/50 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div class="font-serif text-lg text-alabaster">Photography by Arpit</div>
+            <div>Crafted with light, patience & visual poetry · © 2026</div>
+        </div>
+    </footer>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX MODAL ==================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-[100] hidden bg-obsidian/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8" onclick="closeLightboxOnBackdrop(event)">
+        <!-- Close Button -->
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 sm:top-8 sm:right-8 p-3 rounded-full bg-charcoal border border-white/15 text-alabaster hover:text-gold hover:border-gold transition-all z-20" aria-label="Close Lightbox">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <!-- Prev Button -->
+        <button onclick="changeLightboxImage(-1)" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 p-3 sm:p-4 rounded-full bg-charcoal/80 border border-white/15 text-alabaster hover:text-gold hover:border-gold transition-all z-20" aria-label="Previous Image">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+
+        <!-- Next Button -->
+        <button onclick="changeLightboxImage(1)" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 p-3 sm:p-4 rounded-full bg-charcoal/80 border border-white/15 text-alabaster hover:text-gold hover:border-gold transition-all z-20" aria-label="Next Image">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+
+        <!-- Lightbox Content -->
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div class="relative max-h-[72vh] w-full flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-charcoal">
+                <img id="lbImage" src="" alt="" class="max-h-[72vh] w-auto object-contain">
+            </div>
+            <div class="w-full mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-2">
+                <div>
+                    <div class="flex items-center space-x-3">
+                        <h3 id="lbTitle" class="font-serif text-2xl sm:text-3xl text-alabaster"></h3>
+                        <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">Photography by Arpit</span>
+                    </div>
+                    <p id="lbLocation" class="text-xs text-muted mt-1"></p>
+                </div>
+                <div id="lbExif" class="font-mono text-xs text-gold/90 bg-charcoal px-4 py-2 rounded-full border border-white/10 self-start sm:self-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. MULTI-PAGE NAVIGATION LOGIC
+         * ------------------------------------------------------------------- */
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected page
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update Desktop Nav active states
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.add('active-nav', 'text-alabaster');
+                    btn.classList.remove('text-muted');
+                } else {
+                    btn.classList.remove('active-nav', 'text-alabaster');
+                    btn.classList.add('text-muted');
+                }
+            });
+
+            // Update Mobile Nav active states
+            document.querySelectorAll('[data-mobile-nav]').forEach(btn => {
+                if (btn.getAttribute('data-mobile-nav') === pageId) {
+                    btn.classList.add('text-gold', 'bg-white/5', 'font-medium');
+                    btn.classList.remove('text-alabaster');
+                } else {
+                    btn.classList.remove('text-gold', 'bg-white/5', 'font-medium');
+                    btn.classList.add('text-alabaster');
+                }
+            });
+
+            // Smoothly scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToBooking() {
+            navigateTo('page3');
+            setTimeout(() => {
+                const bookingEl = document.getElementById('booking-section');
+                if (bookingEl) {
+                    bookingEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 150);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 2. PAGE 2: INTERACTIVE SCENE & LIGHT GUIDE
+         * ------------------------------------------------------------------- */
+        const scenarios = {
+            golden: {
+                angle: 'Low-to-eye level wide perspective to include textured foreground rocks or wildflowers leading toward the horizon.',
+                light: 'Shoot 45 minutes before sunset with warm side-lighting to carve long, sculptural shadows across mountain ridges.',
+                comp: 'Rule of Thirds with a strong foreground-midground-background layered depth.',
+                aperture: 'f/11',
+                shutter: '1/60s',
+                iso: '100',
+                mode: 'APERTURE / M',
+                note: 'Tip: Use a sturdy tripod and shoot in RAW to preserve warm golden highlights.'
+            },
+            wildlife: {
+                angle: 'Strict eye-level (crouch or shoot from low safari vehicle mount) to create an intimate, dignified connection.',
+                light: 'Early morning soft directional light to catch a glowing catchlight in the animal’s eyes without harsh shadows.',
+                comp: 'Leave generous negative space in the direction the animal is looking or moving.',
+                aperture: 'f/4.0',
+                shutter: '1/1600s',
+                iso: '800',
+                mode: 'CONTINUOUS AF',
+                note: 'Tip: Enable Animal Eye-AF and burst mode to nail the decisive stride.'
+            },
+            wonder: {
+                angle: 'Dramatic low angle tilted slightly upward to emphasize architectural grandeur and timeless scale.',
+                light: 'Soft sunrise light or gentle backlighting to create a glowing silhouette and avoid midday crowds.',
+                comp: 'Central symmetry or natural framing through archways, pillars, or reflective water pools.',
+                aperture: 'f/8.0',
+                shutter: '1/250s',
+                iso: '100',
+                mode: 'MANUAL (M)',
+                note: 'Tip: Wait for a lone traveler to enter the frame to provide human scale.'
+            },
+            blue: {
+                angle: 'Elevated vantage point overlooking misty valleys or glowing twilight horizons.',
+                light: '20–30 minutes after sunset when the sky turns deep cobalt blue, balancing ambient twilight with warm artificial lights.',
+                comp: 'Leading lines (winding roads, rivers, or ridges) guiding the eye into the serene horizon.',
+                aperture: 'f/8.0',
+                shutter: '4.0s',
+                iso: '200',
+                mode: 'TRIPOD LONG EXP',
+                note: 'Tip: Use a 2-second self-timer to eliminate camera shake during long exposures.'
+            }
+        };
+
+        function selectScenario(key) {
+            const data = scenarios[key];
+            if (!data) return;
+
+            document.getElementById('sc-angle').textContent = data.angle;
+            document.getElementById('sc-light').textContent = data.light;
+            document.getElementById('sc-comp').textContent = data.comp;
+            document.getElementById('sc-aperture').textContent = data.aperture;
+            document.getElementById('sc-shutter').textContent = data.shutter;
+            document.getElementById('sc-iso').textContent = data.iso;
+            document.getElementById('sc-mode').textContent = data.mode;
+            document.getElementById('sc-note').textContent = data.note;
+
+            // Update active button styling
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                if (btn.getAttribute('data-scenario') === key) {
+                    btn.className = 'scenario-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-obsidian transition-all';
+                } else {
+                    btn.className = 'scenario-btn px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-obsidian text-muted border border-white/10 hover:border-gold/50 transition-all';
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PAGE 3: CURATED GALLERY & LIGHTBOX
+         * ------------------------------------------------------------------- */
+        const galleryItems = [
+            // Animals & Wildlife (4)
+            {
+                title: 'Royal Bengal Grace',
+                location: 'Ranthambore National Park, India',
+                category: 'wildlife',
+                exif: '400mm · f/2.8 · 1/1600s · ISO 640',
+                url: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Whisper of the Arctic',
+                location: 'Northern Tundra Sanctuary',
+                category: 'wildlife',
+                exif: '300mm · f/4.0 · 1/1250s · ISO 400',
+                url: 'https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Gentle Giant at Dusk',
+                location: 'Amboseli Savanna',
+                category: 'wildlife',
+                exif: '200mm · f/2.8 · 1/1000s · ISO 320',
+                url: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Sovereign of the Sky',
+                location: 'Alpine Ridge',
+                category: 'wildlife',
+                exif: '500mm · f/5.6 · 1/2500s · ISO 800',
+                url: 'https://images.unsplash.com/photo-1611689342806-0863700ce1e4?auto=format&fit=crop&w=1200&q=85'
+            },
+            // Epic Mountains (4)
+            {
+                title: 'Himalayan First Light',
+                location: 'Garhwal Himalayas, India',
+                category: 'mountains',
+                exif: '24mm · f/11 · 1/125s · ISO 100',
+                url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Emerald Valley Mist',
+                location: 'Dolomites, Italy',
+                category: 'mountains',
+                exif: '35mm · f/9.0 · 1/80s · ISO 100',
+                url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Aurora Over the Peaks',
+                location: 'Lofoten Islands, Norway',
+                category: 'mountains',
+                exif: '14mm · f/1.8 · 8.0s · ISO 1600',
+                url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Mirror of Silence',
+                location: 'Banff National Park, Canada',
+                category: 'mountains',
+                exif: '28mm · f/11 · 1/40s · ISO 100',
+                url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85'
+            },
+            // World Wonders (4)
+            {
+                title: 'Crown of Eternal Love',
+                location: 'Taj Mahal, Agra, India',
+                category: 'wonders',
+                exif: '50mm · f/5.6 · 1/400s · ISO 100',
+                url: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Citadel in the Clouds',
+                location: 'Machu Picchu, Peru',
+                category: 'wonders',
+                exif: '24mm · f/8.0 · 1/250s · ISO 100',
+                url: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Rose-Red Treasury',
+                location: 'Petra, Jordan',
+                category: 'wonders',
+                exif: '35mm · f/7.1 · 1/320s · ISO 200',
+                url: 'https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?auto=format&fit=crop&w=1200&q=85'
+            },
+            {
+                title: 'Echoes of Antiquity',
+                location: 'Colosseum, Rome, Italy',
+                category: 'wonders',
+                exif: '28mm · f/8.0 · 1/200s · ISO 100',
+                url: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=85'
+            }
+        ];
+
+        let currentFilteredGallery = [...galleryItems];
+        let currentLightboxIndex = 0;
+
+        function renderGallery(filter = 'all') {
+            currentFilteredGallery = filter === 'all' 
+                ? [...galleryItems] 
+                : galleryItems.filter(item => item.category === filter);
+
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = currentFilteredGallery.map((item, idx) => `
+                <div onclick="openLightbox(${idx})" class="gallery-card group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 cursor-pointer aspect-[4/5]">
+                    <img src="${item.url}" 
+                         alt="${item.title}" 
+                         loading="lazy"
+                         onerror="this.src='https://placehold.co/800x1000/141419/d4a373?text=${encodeURIComponent(item.title)}'"
+                         class="w-full h-full object-cover">
+                    
+                    <!-- Gradient Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+                    
+                    <!-- Signature Badge -->
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/70 backdrop-blur-md border border-gold/30 text-[10px] uppercase tracking-[0.18em] text-gold font-medium">
+                        Photography by Arpit
+                    </div>
+
+                    <!-- Bottom Caption & EXIF -->
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-1 group-hover:translate-y-0 transition-transform">
+                        <h3 class="font-serif text-2xl text-alabaster leading-tight">${item.title}</h3>
+                        <p class="text-xs text-muted mt-1 mb-3">${item.location}</p>
+                        <div class="inline-block font-mono text-[10px] text-gold/90 bg-obsidian/75 px-3 py-1 rounded-full border border-white/10">
+                            ${item.exif}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGallery(category) {
+            renderGallery(category);
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-obsidian transition-all';
+                } else {
+                    btn.className = 'gallery-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all';
+                }
+            });
+        }
+
+        /* Lightbox Controls */
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOnBackdrop(e) {
+            if (e.target.id === 'lightboxModal') {
+                closeLightbox();
+            }
+        }
+
+        function changeLightboxImage(step) {
+            currentLightboxIndex = (currentLightboxIndex + step + currentFilteredGallery.length) % currentFilteredGallery.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = currentFilteredGallery[currentLightboxIndex];
+            if (!item) return;
+            const imgEl = document.getElementById('lbImage');
+            imgEl.src = item.url;
+            imgEl.alt = item.title;
+            document.getElementById('lbTitle').textContent = item.title;
+            document.getElementById('lbLocation').textContent = item.location;
+            document.getElementById('lbExif').textContent = item.exif;
+        }
+
+        // Keyboard Support for Lightbox
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightboxModal');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+        });
+
+        /* -------------------------------------------------------------------
+         * 4. PAGE 3: 2026 RECOMMENDED CAMERAS (INR)
+         * ------------------------------------------------------------------- */
+        const cameras = [
+            {
+                name: 'Canon EOS R100',
+                kit: '18-45mm Kit',
+                price: '₹44,990 – ₹51,000',
+                level: 'Beginner',
+                badge: 'Best Budget Mirrorless Starter',
+                specs: '24.1MP APS-C sensor, ultra-lightweight body, and the most affordable gateway into Canon’s sharp RF lens ecosystem.'
+            },
+            {
+                name: 'Canon EOS R50',
+                kit: '18-45mm Kit',
+                price: '₹64,990 – ₹68,000',
+                level: 'Beginner',
+                badge: 'Best All-Rounder for Beginners',
+                specs: '24.2MP sensor with lightning-fast Dual Pixel CMOS AF II, vari-angle flip screen, and crisp oversampled 4K video.'
+            },
+            {
+                name: 'Nikon Z50 II',
+                kit: '16-50mm Kit',
+                price: '₹86,999',
+                level: 'Enthusiast',
+                badge: 'Best for Serious Learners & Wildlife',
+                specs: 'Flagship-grade smart subject detection, deeply comfortable ergonomic grip, and a bright, razor-sharp electronic viewfinder.'
+            },
+            {
+                name: 'Fujifilm X-M5',
+                kit: '15-45mm Kit',
+                price: '₹88,000',
+                level: 'Enthusiast',
+                badge: 'Best for Travel & Street',
+                specs: '26.1MP X-Trans CMOS 4 sensor with a dedicated Film Simulation dial—delivering timeless editorial colors straight out of camera.'
+            },
+            {
+                name: 'Sony Alpha a7 IV',
+                kit: '28-70mm Kit',
+                price: '₹1,83,990',
+                level: 'Pro',
+                badge: 'Best Full-Frame Hybrid',
+                specs: '33MP full-frame sensor, breathtaking dynamic range for landscapes, and industry-leading real-time AI eye autofocus.'
+            },
+            {
+                name: 'Nikon Z8',
+                kit: 'Body Only',
+                price: '₹3,55,190',
+                level: 'Pro',
+                badge: 'Flagship Pro for Wildlife & Landscapes',
+                specs: '45.7MP stacked full-frame sensor, blackout-free blazing burst speeds, and rugged weather-sealing for extreme expeditions.'
+            }
+        ];
+
+        function renderCameras(level = 'all') {
+            const list = level === 'all' ? cameras : cameras.filter(c => c.level === level);
+            const grid = document.getElementById('cameraGrid');
+            grid.innerHTML = list.map(cam => `
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30 font-semibold">
+                                ${cam.level}
+                            </span>
+                            <span class="text-xs text-muted">${cam.kit}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-alabaster">${cam.name}</h3>
+                        <p class="text-xs text-gold font-medium mt-1 mb-4">${cam.badge}</p>
+                        <p class="text-sm text-muted leading-relaxed mb-6">${cam.specs}</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[10px] uppercase tracking-widest text-muted">Approx. India Price</span>
+                        <span class="font-mono text-base sm:text-lg text-alabaster font-semibold">${cam.price}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCameras(level) {
+            renderCameras(level);
+            document.querySelectorAll('.cam-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cam-filter') === level) {
+                    btn.className = 'cam-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-obsidian transition-all';
+                } else {
+                    btn.className = 'cam-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-charcoal text-muted border border-white/10 hover:border-gold/50 transition-all';
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. BOOKING FORM VALIDATION & CONFIRMATION
+         * ------------------------------------------------------------------- */
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const errorBanner = document.getElementById('formError');
+            errorBanner.classList.add('hidden');
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const shootType = document.getElementById('shootType').value;
+            const shootDate = document.getElementById('shootDate').value;
+            const location = document.getElementById('location').value.trim();
+            const vision = document.getElementById('vision').value.trim();
+
+            if (!fullName || !email || !phone || !shootType || !shootDate || !location) {
+                errorBanner.textContent = 'Please complete all required fields (*) before submitting your booking inquiry.';
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                errorBanner.textContent = 'Please enter a valid email address so Arpit can reply to you.';
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+
+            // Populate Confirmation Summary
+            const detailsHtml = `
+                <div><span class="text-muted">Client:</span> <strong class="text-alabaster">${fullName}</strong> (${email} · ${phone})</div>
+                <div><span class="text-muted">Category:</span> <strong class="text-gold">${shootType}</strong></div>
+                <div><span class="text-muted">Date & Location:</span> ${shootDate} · ${location}</div>
+                ${vision ? `<div><span class="text-muted">Vision Notes:</span> "${vision}"</div>` : ''}
+            `;
+            document.getElementById('confirmationDetails').innerHTML = detailsHtml;
+
+            // Swap Form for Confirmation
+            document.getElementById('bookingForm').classList.add('hidden');
+            document.getElementById('bookingConfirmation').classList.remove('hidden');
+        }
+
+        function resetBookingForm() {
+            document.getElementById('bookingForm').reset();
+            document.getElementById('bookingForm').classList.remove('hidden');
+            document.getElementById('bookingConfirmation').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. INITIALIZATION ON LOAD
+         * ------------------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            selectScenario('golden');
+            renderGallery('all');
+            renderCameras('all');
+        });
+    </script>
+</body>
+</html>
